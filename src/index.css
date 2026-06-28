@@ -63,7 +63,7 @@ body {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
+  right: 0;
   height: 100vh;
   z-index: 0;
   pointer-events: none;
@@ -248,5 +248,181 @@ p {
 
   100% {
     transform: translateY(0px);
+  }
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* --- Responsive Styles for Mobile & Tablets --- */
+
+/* Màn hình dưới 1024px (iPad/Tablet) */
+@media (max-width: 1024px) {
+  #root {
+    padding: 16px;
+  }
+  
+  .glass-panel {
+    padding: 20px;
+  }
+
+  main {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  main > aside,
+  main > section {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* Màn hình dưới 768px (Điện thoại) */
+@media (max-width: 768px) {
+  #root {
+    padding: 12px;
+  }
+
+  .glass-panel {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  /* Responsive Header */
+  header.glass-panel {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 16px !important;
+  }
+  
+  header.glass-panel > div:first-child {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 6px !important;
+  }
+
+  .header-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .header-controls select,
+  .header-controls button {
+    flex-grow: 1;
+    font-size: 12px !important;
+    padding: 6px 10px !important;
+    height: 36px !important;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  /* Responsive Headings */
+  h1 {
+    font-size: 20px !important;
+  }
+  h2 {
+    font-size: 18px !important;
+  }
+  h3 {
+    font-size: 16px !important;
+  }
+
+  /* Tab Navigation */
+  .tab-btn {
+    flex-shrink: 0 !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+  }
+
+  /* Vocab Table Container and smooth scrolling */
+  .vocab-table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 8px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+  }
+
+  .vocab-table th, 
+  .vocab-table td {
+    padding: 8px 10px !important;
+    font-size: 13px !important;
+  }
+
+  .vocab-table td[style*="font-family"] {
+    font-size: 18px !important;
+  }
+
+  /* Radical Layout Grid Class */
+  .radical-main-layout {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .radical-examples-container {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  
+  .radical-examples-container > div {
+    width: 100% !important;
+  }
+
+  /* Quiz Game Option Grid Class */
+  .quiz-options-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  /* Practice Panel responsive styling */
+  .practice-keyword-wrapper {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  .practice-keyword-wrapper button {
+    align-self: flex-start;
+  }
+
+  .practice-actions-container {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .practice-actions-container button {
+    width: 100% !important;
+    justify-content: center;
+  }
+}
+
+/* Màn hình dưới 480px (Điện thoại nhỏ) */
+@media (max-width: 480px) {
+  .glass-panel {
+    padding: 12px;
+    border-radius: 12px;
+  }
+  
+  /* Căn chỉnh các form */
+  .glass-panel form {
+    flex-direction: column;
+    align-items: stretch !important;
+    width: 100%;
+    gap: 12px !important;
+  }
+  
+  .glass-panel form > div {
+    width: 100% !important;
+  }
+  
+  .glass-panel form button {
+    width: 100% !important;
+    justify-content: center;
+    margin-top: 0 !important;
   }
 }

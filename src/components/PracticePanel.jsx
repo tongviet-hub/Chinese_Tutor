@@ -74,7 +74,7 @@ export default function PracticePanel({ apiKey, selectedWord, onCheckResult }) {
       </div>
 
       {/* Thông tin từ khóa */}
-      <div style={{
+      <div className="practice-keyword-wrapper" style={{
         background: 'var(--glass-bg-inner)',
         padding: '12px 16px',
         borderRadius: '12px',
@@ -85,7 +85,7 @@ export default function PracticePanel({ apiKey, selectedWord, onCheckResult }) {
       }}>
         <div>
           <span style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-secondary)' }}>Từ khóa yêu cầu:</span>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '4px' }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '4px', flexWrap: 'wrap' }}>
             <span style={{ fontFamily: 'var(--font-hanzi)', fontSize: '24px', fontWeight: 600, color: 'var(--accent-dark)' }}>{selectedWord.word}</span>
             <span style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>({selectedWord.pinyin})</span>
             <span style={{ fontSize: '14px', fontWeight: 500 }}>- {selectedWord.meaning}</span>
@@ -106,7 +106,7 @@ export default function PracticePanel({ apiKey, selectedWord, onCheckResult }) {
           style={{ width: '100%', minHeight: '80px', resize: 'vertical' }}
           disabled={checking}
         />
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+        <div className="practice-actions-container" style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
           {sentence.trim() && (
             <button type="button" className="btn-frost-secondary" onClick={() => handleSpeak(sentence)}>
               <Play size={16} /> Nghe thử câu của huynh
@@ -153,9 +153,8 @@ export default function PracticePanel({ apiKey, selectedWord, onCheckResult }) {
             )}
           </div>
 
-          {/* Feedback của Tuyết Nhi */}
           <div style={{ fontStyle: 'italic', color: 'var(--text-primary)', fontSize: '14.5px', background: 'var(--glass-bg-inner)', padding: '10px 14px', borderRadius: '8px' }}>
-            "{result.feedback}"
+            {result.feedback}
           </div>
 
           {/* Câu sửa lại nếu có */}

@@ -151,7 +151,7 @@ export default function QuizGame({ vocabularyList }) {
           </div>
 
           {/* Các đáp án */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginTop: '8px' }}>
+          <div className="quiz-options-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginTop: '8px' }}>
             {questions[currentQuestionIdx].options.map((option, idx) => {
               const isCorrect = option === questions[currentQuestionIdx].correctAnswer;
               const isSelected = option === selectedAnswer;
@@ -226,10 +226,10 @@ export default function QuizGame({ vocabularyList }) {
           </p>
           <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: '8px 0 20px 0', fontStyle: 'italic' }}>
             {score === questions.length 
-              ? '"Tuyết Nhi thật sự khâm phục huynh! Huynh giỏi lắm!"' 
+              ? 'Tuyết Nhi thật sự khâm phục huynh! Huynh giỏi lắm!' 
               : score >= questions.length / 2 
-                ? '"Không tệ, nhưng vẫn cần chăm chỉ học tập thêm đấy nhé!"'
-                : '"Huynh lười học quá đấy! Mau ôn tập lại từ vựng ngay đi!"'}
+                ? 'Không tệ, nhưng vẫn cần chăm chỉ học tập thêm đấy nhé!'
+                : 'Huynh lười học quá đấy! Mau ôn tập lại từ vựng ngay đi!'}
           </p>
           <button className="btn-frost" onClick={initGame}>
             <RotateCcw size={16} /> Luyện Tập Lại

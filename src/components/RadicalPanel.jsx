@@ -538,7 +538,7 @@ export default function RadicalPanel({ apiKey }) {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: '20px', alignItems: 'start' }}>
+      <div className="radical-main-layout" style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: '20px', alignItems: 'start' }}>
         
         {/* Cột trái: Lưới 36 bộ thủ */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -633,7 +633,7 @@ export default function RadicalPanel({ apiKey }) {
             {/* Chữ ví dụ */}
             <div style={{ marginTop: '4px' }}>
               <span style={{ fontSize: '12px', color: 'var(--text-secondary)', textTransform: 'uppercase', fontWeight: 600 }}>Chữ ví dụ tiêu biểu:</span>
-              <div style={{ display: 'flex', gap: '10px', marginTop: '6px' }}>
+              <div className="radical-examples-container" style={{ display: 'flex', gap: '10px', marginTop: '6px' }}>
                 {selectedRadical.examples.map((ex, idx) => (
                   <div 
                     key={idx}

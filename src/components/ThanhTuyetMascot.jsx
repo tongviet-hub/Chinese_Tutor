@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import { Sparkles, MessageCircle, AlertCircle, CheckCircle2, XCircle } from 'lucide-react';
 import avatarMascot from '../assets/avatar_mascot (2).jpg';
 
 export default function ThanhTuyetMascot({ appState, currentWord }) {
@@ -8,90 +7,67 @@ export default function ThanhTuyetMascot({ appState, currentWord }) {
     switch (appState) {
       case 'idle':
         return [
-          "Huynh lại đến muộn. Tuyết Nhi không thích người thất tín, nhưng nể tình huynh có lòng cầu tiến, Tuyết Nhi đã chuẩn bị xong bài học hôm nay. Mau nhập chủ đề vào đi.",
-          "Học tiếng Trung cần sự tích lũy điềm đạm mỗi ngày. Hôm nay huynh muốn học chủ đề gì? Nói thẳng thắn cho Tuyết Nhi biết.",
-          "Huynh mới đến sao? Làm Tuyết Nhi phải đợi. Thôi được rồi, nhập chủ đề huynh muốn học vào đi, Tuyết Nhi sẽ lập giáo án."
+          "Huynh đến rồi sao? Tuyết Nhi đã chuẩn bị xong bài học hôm nay rồi. Mau nhập chủ đề huynh muốn học vào đi nào.",
+          "Luyện tập mỗi ngày là chìa khóa của sự tiến bộ. Hôm nay huynh muốn học chủ đề gì? Nói cho Tuyết Nhi nghe nào.",
+          "Huynh mới tới sao? Tuyết Nhi chờ huynh nãy giờ đấy. Hãy nhập chủ đề huynh muốn học hôm nay nhé, Tuyết Nhi sẽ lập giáo án ngay."
         ][Math.floor(Math.random() * 3)];
 
       case 'loading':
         return [
-          "Hãy ngồi yên đó và kiên nhẫn. Tuyết Nhi đang chọn lọc những từ vựng giá trị nhất cho huynh. Chớ có nóng vội.",
-          "Tuyết Nhi đang truyền tải dữ liệu bài học. Hệ thống cần thời gian, huynh hãy giữ sự điềm đạm của mình và chờ đợi."
+          "Huynh cứ thong thả nghỉ ngơi nhé. Tuyết Nhi đang chọn lọc những từ vựng chất lượng nhất cho bài học hôm nay đây.",
+          "Đang lập giáo án học tập cho huynh... Hệ thống cần một chút thời gian, huynh kiên nhẫn đợi Tuyết Nhi nhé."
         ][Math.floor(Math.random() * 2)];
 
       case 'generated':
         return [
-          "Đã xong. Từ vựng tiếng Trung hôm nay của huynh đây. Hãy học cho nghiêm chỉnh, đừng để Tuyết Nhi phải thất vọng về huynh.",
-          "Giáo án đã được thiết lập rõ ràng. Huynh xem kỹ danh sách từ vựng rồi chuyển sang phần đặt câu đi."
+          "Xong rồi đây. Từ vựng tiếng Trung hôm nay của huynh đây. Hãy học thật chăm chỉ, đừng để Tuyết Nhi thất vọng đấy nhé.",
+          "Giáo án học tập của huynh đã sẵn sàng rồi. Huynh xem kỹ danh sách từ vựng rồi chuyển sang luyện đặt câu nhé."
         ][Math.floor(Math.random() * 2)];
 
       case 'practice-idle-no-word':
         return [
-          "Chọn một từ đi huynh. Học mà chỉ nhìn thôi thì không bao giờ tiến bộ được đâu. Tuyết Nhi đang đợi quyết định của huynh.",
-          "Đừng ngập ngừng nữa. Hãy chọn một từ huynh muốn đặt câu để Tuyết Nhi xem qua năng lực của huynh đến đâu."
+          "Huynh hãy chọn một từ vựng bên bảng từ vựng để chúng ta bắt đầu luyện tập đặt câu nhé.",
+          "Chọn một từ huynh thích đi nào. Để Tuyết Nhi xem hôm nay năng lực của huynh tiến bộ đến đâu rồi."
         ][Math.floor(Math.random() * 2)];
 
       case 'practice-idle-with-word':
         return [
-          `Đặt một câu hoàn chỉnh với từ "${currentWord || '...'}" xem nào. Nhớ viết cẩn thận, Tuyết Nhi sẽ đánh giá cực kỳ thẳng thắn đấy.`,
-          `Từ "${currentWord || '...'}" này không khó, nhưng đòi hỏi sự tinh tế. Huynh đặt câu đi, để xem huynh có nhớ những gì Tuyết Nhi từng chỉ dạy không.`
+          `Huynh đặt một câu hoàn chỉnh với từ "${currentWord || '...'}" cho Tuyết Nhi xem nào. Nhớ viết cẩn thận nhé.`,
+          `Từ "${currentWord || '...'}" này rất thú vị đấy. Huynh thử đặt câu đi, để Tuyết Nhi xem huynh có nhớ bài học cũ không.`
         ][Math.floor(Math.random() * 2)];
 
       case 'practice-checking':
         return [
-          "Huynh cứ yên lặng chờ đợi. Tuyết Nhi đang xem xét câu của huynh một cách tỉ mỉ. Chớ có làm phiền.",
-          "Tuyết Nhi đang kiểm tra tính chính xác của câu. Hãy kiên nhẫn một chút."
+          "Huynh cứ uống ngụm nước ấm rồi đợi chút nhé. Tuyết Nhi đang xem xét câu viết của huynh cặn kẽ đây.",
+          "Tuyết Nhi đang kiểm tra câu viết cho huynh... Hãy kiên nhẫn một chút nha."
         ][Math.floor(Math.random() * 2)];
 
       case 'practice-success':
         return [
-          "Hừm... viết rất tốt, không có một lỗi sai nào. Coi như huynh không phụ công Tuyết Nhi chỉ dạy. Cơ mà... đừng có đắc ý quá đấy nhé.",
-          "Đúng hoàn toàn. Huynh tiến bộ nhanh hơn Tuyết Nhi nghĩ đấy. Nhưng nhớ giữ vững phong độ này, chớ có lười biếng.",
-          "Câu này viết rất tự nhiên. Tuyết Nhi... thật sự hài lòng về huynh."
+          "Huynh viết rất tốt, không có một lỗi nhỏ nào. Sự tiến bộ của huynh khiến Tuyết Nhi thực sự rất tự hào đó.",
+          "Đúng hoàn hảo rồi! Huynh học nhanh hơn Tuyết Nhi nghĩ nhiều đấy. Cứ giữ vững phong độ này nhé.",
+          "Câu này viết rất tự nhiên và mượt mà. Tuyết Nhi... thực sự rất vui vì có một học trò thông minh như huynh."
         ][Math.floor(Math.random() * 3)];
 
       case 'practice-warning':
         return [
-          "Câu này Tuyết Nhi đánh giá là tạm được. Nhưng thẳng thắn mà nói thì vẫn chưa tự nhiên lắm. Xem Tuyết Nhi sửa mẫu ở dưới mà rút kinh nghiệm.",
-          "Gần đúng rồi. Chỉ cần sửa lại một chút ngữ pháp này là câu sẽ thanh thoát hơn. Huynh đọc kỹ nhé."
+          "Câu này gần đúng rồi huynh ơi. Chỉ cần sửa lại một chút ngữ pháp này là câu sẽ tự nhiên hơn rất nhiều. Xem Tuyết Nhi hướng dẫn ở dưới nhé.",
+          "Khá tốt rồi, nhưng có một vài lỗi nhỏ cần lưu ý. Huynh đọc kỹ phần chỉnh sửa của Tuyết Nhi để rút kinh nghiệm nhé."
         ][Math.floor(Math.random() * 2)];
 
       case 'practice-error':
         return [
-          "Huynh viết cái gì thế này? Lỗi ngữ pháp cơ bản như vậy mà huynh cũng phạm phải sao? Thật là... Hãy xem Tuyết Nhi sửa lại dưới đây và ghi nhớ kỹ vào.",
-          "Sai rồi. Nhưng không sao, thẳng thắn nhận sai và sửa chữa mới là quân tử. Đọc kỹ phần giải thích của Tuyết Nhi đi."
+          "Hình như có một chút nhầm lẫn ở đây rồi huynh ơi. Đừng nản lòng nhé, để Tuyết Nhi chỉ ra lỗi sai và giúp huynh sửa lại cho đúng nào.",
+          "Chưa đúng rồi huynh ạ. Thất bại là mẹ thành công mà, đọc kỹ phần giải thích của Tuyết Nhi rồi làm lại nha."
         ][Math.floor(Math.random() * 2)];
 
       case 'api-error':
-        return "Kết nối mạng hoặc API Key có vấn đề rồi huynh. Hãy tự kiểm tra lại đi, hệ thống hỏng hóc thế này làm Tuyết Nhi không thể dạy huynh được.";
+        return "Hình như kết nối mạng hoặc API Key gặp vấn đề rồi huynh ạ. Huynh kiểm tra lại giúp Tuyết Nhi nhé, hệ thống hỏng thế này Tuyết Nhi không dạy huynh được.";
 
       default:
         return "Tuyết Nhi đang ở đây đồng hành cùng huynh học tập.";
     }
   }, [appState, currentWord]);
-
-  // Xác định biểu cảm của Mascot dựa trên appState
-  // Các lớp SVG tương ứng với cảm xúc của Thanh Tuyết
-  const expression = useMemo(() => {
-    switch (appState) {
-      case 'loading':
-      case 'practice-checking':
-        return 'thinking'; // Suy nghĩ (mắt nhắm nhẹ, tập trung)
-      case 'practice-success':
-        return 'blushing'; // Đỏ mặt ngại ngùng (má hồng rực, mắt cười)
-      case 'practice-error':
-        return 'stern';    // Lạnh lùng, nghiêm nghị (mắt sắc lạnh, hơi cau mày)
-      case 'practice-warning':
-        return 'puzzled';  // Suy tư (một bên mày nhướn lên, miệng hơi chu)
-      case 'api-error':
-        return 'sad';      // Lo lắng/buồn (mắt rơm rớm, miệng bĩu)
-      case 'generated':
-      case 'practice-idle-with-word':
-        return 'smug';     // Kiêu kỳ mỉm cười nhẹ
-      default:
-        return 'idle';     // Điềm đạm, nhìn thẳng
-    }
-  }, [appState]);
 
   // Helper lấy màu chấm trạng thái
   const getStatusColor = (state) => {
@@ -128,11 +104,11 @@ export default function ThanhTuyetMascot({ appState, currentWord }) {
       case 'practice-checking':
         return 'Đang chấm bài...';
       case 'practice-success':
-        return 'Tuyết Nhi hài lòng';
+        return 'Tuyết Nhi tự hào';
       case 'practice-warning':
-        return 'Cần sửa một chút';
+        return 'Cần cải thiện chút';
       case 'practice-error':
-        return 'Tuyết Nhi phê bình';
+        return 'Tuyết Nhi hướng dẫn';
       case 'api-error':
         return 'Mất kết nối API';
       default:
@@ -141,7 +117,7 @@ export default function ThanhTuyetMascot({ appState, currentWord }) {
   };
 
   return (
-    <div className="mascot-container glass-panel" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '18px', padding: '24px 20px' }}>
+    <div className="mascot-container glass-panel" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '18px' }}>
       
       {/* 1. Tiêu đề Mascot Card */}
       <div style={{ textAlign: 'center', marginBottom: '4px' }}>
@@ -245,7 +221,7 @@ export default function ThanhTuyetMascot({ appState, currentWord }) {
         }} />
 
         <div style={{ textAlign: 'center', width: '100%' }}>
-          <span style={{ fontStyle: 'italic', fontWeight: 500 }}>"{bubbleText}"</span>
+          <span style={{ fontStyle: 'italic', fontWeight: 500 }}>{bubbleText}</span>
         </div>
       </div>
 

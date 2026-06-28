@@ -120,12 +120,10 @@ export default function App() {
       {/* Container Tuyết Rơi */}
       <div id="snow-container" className="snow-container"></div>
 
-      {/* Header Thanh Tuyết Tutor */}
       <header className="glass-panel" style={{
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        padding: '16px 24px',
         flexWrap: 'wrap',
         gap: '12px',
         zIndex: 10
@@ -137,12 +135,12 @@ export default function App() {
               Thanh Tuyết AI Tutor (清雪)
             </h1>
             <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-secondary)' }}>
-              Gia sư tiếng Trung kiêu kỳ - Đồng hành cá nhân hóa cùng Huynh
+              Gia sư tiếng Trung ngự tỷ - Đồng hành thông tuệ và tận tâm cùng Huynh
             </p>
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div className="header-controls">
           {/* Chọn Model AI */}
           <select 
             value={modelName} 
@@ -331,7 +329,7 @@ export default function App() {
                     </p>
                   </div>
                 ) : (
-                  <div style={{ overflowX: 'auto' }}>
+                  <div className="vocab-table-container">
                     <table className="vocab-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                       <thead>
                         <tr style={{ borderBottom: '2px solid var(--glass-border)' }}>

@@ -12,6 +12,19 @@ export default function ChatPanel({ apiKey, chatHistory, setChatHistory }) {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [chatHistory]);
 
+  useEffect(() => {
+    if (chatHistory.length === 0) {
+      setChatHistory([
+        {
+          id: 'intro',
+          sender: 'tutor',
+          text: "Tuyết Nhi chào huynh. Hôm nay huynh muốn hỏi Tuyết Nhi điều gì, hay chỉ đơn giản là muốn trò chuyện cùng Tuyết Nhi thôi? Tuyết Nhi luôn sẵn sàng lắng nghe huynh đây. ❄️",
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        }
+      ]);
+    }
+  }, [chatHistory.length, setChatHistory]);
+
   const handleSend = async (e) => {
     e.preventDefault();
     if (!inputText.trim() || loading) return;

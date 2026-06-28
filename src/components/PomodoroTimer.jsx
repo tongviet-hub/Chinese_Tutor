@@ -94,7 +94,7 @@ export default function PomodoroTimer() {
   };
 
   return (
-    <div className="pomodoro-timer glass-panel" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', padding: '16px 24px' }}>
+    <div className="pomodoro-timer glass-panel" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', width: '100%', borderBottom: '1px solid var(--glass-border)', paddingBottom: '8px' }}>
         <Timer size={18} style={{ color: 'var(--accent-primary)' }} />
         <span style={{ fontSize: '15px', fontWeight: 600 }}>Cực Hạn Tập Trung</span>
