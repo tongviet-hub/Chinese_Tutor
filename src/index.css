@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+XiaoWei&display=swap');
+
+:root {
+  /* Traditional Chinese Ink Wash Theme Colors - Trắng Xanh Thủy Mặc */
+  --bg-glow-1: #ffffff;
+  --bg-glow-2: #f0f9ff;
+  --glass-bg: rgba(255, 255, 255, 0.72); /* Màu trắng trong suốt để nhìn thấy tranh phía sau */
+  --glass-border: rgba(30, 41, 59, 0.25); /* Viền xám đen nhẹ nhàng tinh tế */
+  --glass-bg-inner: rgba(255, 255, 255, 0.45); /* Các ô con màu trắng trong suốt nhẹ */
+  --glass-bg-inner-light: rgba(255, 255, 255, 0.65); /* Ô con sáng màu trắng trong suốt hơn */
+  --text-primary: #000000; /* Chữ màu đen sắc nét dễ nhìn */
+  --text-secondary: #334155; /* Chữ phụ màu xám đen */
+  --accent-primary: #0284c7; /* Màu xanh nước biển làm điểm nhấn nổi bật */
+  --accent-light: #38bdf8; /* Xanh dương sáng */
+  --accent-dark: #0369a1; /* Xanh dương đậm */
+  --accent-glow: rgba(56, 189, 248, 0.15);
+  --card-shadow: 0 8px 32px rgba(30, 41, 59, 0.05);
+  --frost-shine: rgba(255, 255, 255, 0.95);
+  
+  /* Fonts */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hanzi: 'Noto Serif SC', 'ZCOOL XiaoWei', serif;
+  
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s, border-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.85), rgba(240, 249, 255, 0.85)), url('/ink_landscape.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+/* Container chính của ứng dụng */
+#root {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Background tuyết rơi */
+.snow-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  100% {
+    transform: translateY(105vh) rotate(360deg);
+  }
+}
+
+/* Lớp phủ Glassmorphism cho các khung panel */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel:hover {
+  border-color: var(--accent-primary);
+  box-shadow: 0 12px 32px rgba(2, 132, 199, 0.12), 0 0 12px rgba(56, 189, 248, 0.10);
+  transform: translateY(-2px);
+}
+
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(to right,
+      transparent,
+      var(--frost-shine) 50%,
+      transparent);
+  transform: skewX(-25deg);
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* Typography styles */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Nút bấm thiết kế phong cách băng phát sáng */
+.btn-frost {
+  background: linear-gradient(135deg, var(--accent-light), var(--accent-primary));
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--accent-glow);
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-frost:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--accent-glow);
+  filter: brightness(1.05);
+}
+
+.btn-frost:active {
+  transform: translateY(0);
+}
+
+.btn-frost-secondary {
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-frost-secondary:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--accent-primary);
+  color: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1);
+}
+
+.input-frost {
+  background: var(--glass-bg-inner-light);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.input-frost:hover {
+  border-color: var(--accent-primary);
+  background: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .input-frost {
+    background: rgba(15, 23, 42, 0.3);
+  }
+}
+
+.input-frost:focus {
+  border-color: var(--accent-light);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* Tinh chỉnh thanh cuộn (Scrollbar) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+/* Hoạt ảnh bay bổng nhẹ nhàng */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
